@@ -2,20 +2,20 @@
 
     <PropertyGroup>
         <!-- THÊM 2 DÒNG DƯỚI NÀY VÀO ĐỂ RUN TEST APP -->
-        <!-- <OutputType>WinExe</OutputType>
-        <StartupObject>SheetExportPdfTool.TestApp</StartupObject> -->
+        <OutputType>WinExe</OutputType>
+        <StartupObject>SheetExportPdfTool.TestApp</StartupObject>
         <!-- THÊM 2 DÒNG TRÊN NÀY VÀO ĐỂ RUN TEST APP kèm theo file main.cs để chạy  -->
 
         <UseWPF>true</UseWPF>
         <DeployAddin>true</DeployAddin>
 
         <!-- TẮT LẠI LAUNCH REVIT TẠM THỜI ĐỂ TEST UI, không bật revit lên để test UI -->
-        <!-- <LaunchRevit>false</LaunchRevit> -->
-        <LaunchRevit>true</LaunchRevit>
+        <LaunchRevit>false</LaunchRevit>
+        <!-- <LaunchRevit>true</LaunchRevit> -->
 
         <!-- TẮT ILREPACK TẠM THỜI ĐỂ TEST UI -->
-        <!-- <IsRepackable>false</IsRepackable> -->
-        <IsRepackable>true</IsRepackable>
+        <IsRepackable>false</IsRepackable>
+        <!-- <IsRepackable>true</IsRepackable> -->
 
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <Configurations>Debug.R23;Debug.R24;Debug.R25;Debug.R26;Debug.R27</Configurations>
