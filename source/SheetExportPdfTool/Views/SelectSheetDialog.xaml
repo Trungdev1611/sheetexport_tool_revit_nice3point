@@ -1,0 +1,39 @@
+<Window x:Class="SheetExportPdfTool.Views.SelectSheetDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Chọn Danh Sách Sheet" Height="400" Width="350"
+        WindowStartupLocation="CenterScreen"
+        
+        >
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Select All Checkbox -->
+        <CheckBox Grid.Row="0" Content="Chọn Tất Cả / Bỏ Chọn Tất Cả" 
+                  IsChecked="{Binding IsSelectAll}" 
+                  FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- Scrollable Sheet List -->
+        <Border Grid.Row="1" BorderBrush="#CCC" BorderThickness="1" CornerRadius="3">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Sheets}" Margin="5">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding DisplayName}" 
+                                      IsChecked="{Binding IsSelected}" 
+                                      Margin="5"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Close Dialog Button -->
+        <Button Grid.Row="2" Content="Xác Nhận" Click="CloseButton_Click" 
+                Width="90" Height="30" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

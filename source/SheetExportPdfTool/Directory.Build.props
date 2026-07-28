@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Cursor/VS Code design-time build defaults to Configuration=Debug.
+    Nice3point only sets a valid RevitVersion for Debug.Rxx / Release.Rxx.
+    Bare Debug yields RevitVersion=-1 and breaks IntelliSense (System.Object missing).
+  -->
+  <PropertyGroup Condition="'$(RevitVersion)' == '' or '$(RevitVersion)' == '-1'">
+    <RevitVersion>2027</RevitVersion>
+    <!-- <RevitVersion>2023</RevitVersion> -->
+  </PropertyGroup>
+</Project>

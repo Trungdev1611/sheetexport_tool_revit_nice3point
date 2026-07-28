@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>SheetExportPdfTool</Name>
+        <Assembly>SheetExportPdfTool\SheetExportPdfTool.dll</Assembly>
+        <AddInId>A8D415C2-40A6-40C0-A69F-E85474802A6F</AddInId>
+        <FullClassName>SheetExportPdfTool.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>SheetExportPdfTool</ContextName>
+    </ManifestSettings>
+</RevitAddIns>
