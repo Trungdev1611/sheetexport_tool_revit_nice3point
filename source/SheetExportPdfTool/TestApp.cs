@@ -1,7 +1,6 @@
 using System;
 using System.Windows;
 using SheetExportPdfTool.Views;
-
 namespace SheetExportPdfTool;
 
 public class TestApp
@@ -11,7 +10,7 @@ public class TestApp
     {
         var app = new System.Windows.Application();
         // Mở thẳng View chính để test
-        var window = new SheetExportView();
+        var window = new SheetListView();
         app.Run(window);
     }
 }

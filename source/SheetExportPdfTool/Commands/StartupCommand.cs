@@ -1,7 +1,6 @@
 ﻿using Autodesk.Revit.Attributes;
 using SheetExportPdfTool.Views;
 using Nice3point.Revit.Toolkit.External;
-using SheetExportPdfTool.ViewModels;
 
 namespace SheetExportPdfTool.Commands;
 
@@ -17,7 +16,6 @@ public class StartupCommand : ExternalCommand
         // var viewModel = new SheetExportPdfToolViewModel();
         // var view = new SheetExportPdfToolView(viewModel);
         // view.ShowDialog();
-        var window = new SheetExportView();
-        window.ShowDialog();
+
     }
 }

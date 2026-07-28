@@ -1,0 +1,78 @@
+<Window
+    x:Class="SheetExportPdfTool.Views.SheetListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SheetListView"
+    Width="800"
+    Height="450">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                FontSize="22"
+                Text="SheetListView" />
+            <TextBlock
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                FontSize="16"
+                Foreground="Blue"
+                Text="{Binding TotalSheetSelected, StringFormat='Bạn đã chọn {0} sheet để in. Vui lòng chọn lại nếu cần.'}" />
+        </StackPanel>
+
+        <DataGrid
+            Grid.Row="1"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            GridLinesVisibility="Horizontal"
+            ItemsSource="{Binding SheetList}">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn
+                    Width="40"
+                    Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                    Header="In" />
+                <DataGridTextColumn
+                    Width="250"
+                    Binding="{Binding DisplayName}"
+                    Header="Sheet Number - Sheet Name" />
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding ProjectName}"
+                    Header="Project Name" />
+
+                <!--  Cột cuối dùng Width="*" sẽ TỰ ĐỘNG chiếm trọn khoảng trống còn lại!  -->
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Description}"
+                    Header="Description1111" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel
+            Margin="10"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+
+            <!--  Button 1: Hủy  -->
+            <Button
+                Width="80"
+                Height="30"
+                Margin="0,0,10,0"
+                Command="{Binding CancelCommand}"
+                Content="Hủy bỏ" />
+
+            <!--  Button 2: Xuất PDF  -->
+            <Button
+                Width="100"
+                Height="30"
+                Command="{Binding ExportSheetsToPdfCommand}"
+                Content="Xuất PDF" />
+
+        </StackPanel>
+    </Grid>
+</Window>
