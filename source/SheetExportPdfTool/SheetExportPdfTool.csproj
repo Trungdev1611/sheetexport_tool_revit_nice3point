@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <!-- THÊM 2 DÒNG DƯỚI NÀY VÀO ĐỂ RUN TEST APP -->
-        <!-- <OutputType>WinExe</OutputType>
-        <StartupObject>SheetExportPdfTool.TestApp</StartupObject> -->
+        <OutputType>WinExe</OutputType>
+        <StartupObject>SheetExportPdfTool.TestApp</StartupObject>
         <!-- THÊM 2 DÒNG TRÊN NÀY VÀO ĐỂ RUN TEST APP kèm theo file main.cs để chạy  -->
 
         <UseWPF>true</UseWPF>

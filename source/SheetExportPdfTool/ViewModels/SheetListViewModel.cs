@@ -14,7 +14,30 @@ public partial class SheetListViewModel : ObservableObject
     private ObservableCollection<SheetItem> _sheetList = new();
 
     [ObservableProperty]
+    private ObservableCollection<SheetItem> _filteredSheetList = new();
+
+    [ObservableProperty]
     private int _totalSheetSelected = 0;
+
+    [ObservableProperty]
+    private string _searchText = string.Empty;
+    
+    [ObservableProperty]
+    private bool _isCheckAllFilter = false;
+
+    partial void OnSearchTextChanged(string value) //hàm này sẽ tự được mvvm sinh ra theo công thức On[PropertyName]Changed(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return;
+        }
+        else
+        {
+            var filtered = _sheetList.Where(sheet => sheet.DisplayName.Contains(value));
+            this.FilteredSheetList = new ObservableCollection<SheetItem>(filtered);
+
+        }
+    }
 
     //PROPERTY BÁO THAY ĐỔI GIAO DIỆN (Observable Property)
     // [Obs]
@@ -22,19 +45,19 @@ public partial class SheetListViewModel : ObservableObject
     public SheetListViewModel(Document? document = null)
     {
         _document = document;
-        this.LoadSheetList();
+
+        // Chạy từ Revit (StartupCommand): có Document → nạp sheet thật ngay khi tạo ViewModel.
+        // Chạy từ TestApp: document = null → bỏ qua; TestApp sẽ gọi LoadSheetDefault() để test UI.
+        if (_document != null)
+        {
+            LoadSheetFromRevit();
+        }
     }
 
-    private void LoadSheetList()
+
+    public ObservableCollection<SheetItem> LoadSheetFromRevit()
     {
-        //hủy bỏ sự kiện cũ đã đăng kí trước đó
-        foreach (var sheet in SheetList)
-        {
-            sheet.PropertyChanged -= SheetItem_PropertyChanged;
-        }
-
         var items = new ObservableCollection<SheetItem>();
-
         if (_document != null)
         {
             var projectName = _document.ProjectInformation?.Name ?? string.Empty;
@@ -55,31 +78,51 @@ public partial class SheetListViewModel : ObservableObject
                                   ?? string.Empty
                 });
 
-            foreach (var sheet in sheets)
-            {
-                items.Add(sheet);
-            }
+            return sheets as ObservableCollection<SheetItem>;
+
+
         }
-        else
+
+        UpdateEventInSheets(items);
+        return items;
+    }
+
+
+    public void UpdateEventInSheets( ObservableCollection<SheetItem> sheetItems )
+    {
+        //hủy bỏ sự kiện cũ đã đăng kí trước đó
+        foreach (var sheet in sheetItems)
         {
-            //Chạy WPF thuần (TestApp) — không có document Revit → dùng list mặc định để test UI
-            items = new ObservableCollection<SheetItem>
-            {
-                new SheetItem { SheetNumber = "1", SheetName = "Sheet 1", ProjectName = "Project 1", Description = "Description 1" },
-                new SheetItem { SheetNumber = "2", SheetName = "Sheet 2", ProjectName = "Project 2", Description = "Description 2" },
-                new SheetItem { SheetNumber = "3", SheetName = "Sheet 3", ProjectName = "Project 3", Description = "Description 3" },
-            };
+            sheet.PropertyChanged -= SheetItem_PropertyChanged;
         }
 
-        SheetList = items;
-
+        SheetList.Clear();
+        FilteredSheetList.Clear();
         //đăng kí thêm sự kiện khi có thay đổi trong từng sheet item (cụ thể ở đây là thuộc tính IsSelected)
-        foreach (var sheet in SheetList)
+        foreach (var sheet in sheetItems)
         {
             sheet.PropertyChanged += SheetItem_PropertyChanged; //thêm sự kiện khi có thay đổi trong từng sheet item (cụ thể ở đây là thuộc tính IsSelected)
+            SheetList.Add(sheet);
+            FilteredSheetList.Add(sheet);
         }
-
         TotalSheetSelected = this.CalculateTotalSheetSelected();
+       
+    }
+
+
+
+
+    public ObservableCollection<SheetItem> LoadSheetDefault()
+    {
+        //Chạy WPF thuần (TestApp) — không có document Revit → dùng list mặc định để test UI
+      var  items = new ObservableCollection<SheetItem>
+        {
+            new SheetItem { SheetNumber = "1", SheetName = "Sheet 1", ProjectName = "Project 1", Description = "Description 1" },
+            new SheetItem { SheetNumber = "2", SheetName = "Sheet 2", ProjectName = "Project 2", Description = "Description 2" },
+            new SheetItem { SheetNumber = "3", SheetName = "Sheet 3", ProjectName = "Project 3", Description = "Description 3" },
+        };
+        UpdateEventInSheets(items);
+        return items;
     }
 
     /*
@@ -180,5 +223,18 @@ public partial class SheetListViewModel : ObservableObject
             sheet.IsSelected = false;
         }
         this.TotalSheetSelected = 0;
+    }
+
+    [RelayCommand]
+    public void SelectAllItemFilterToPrint()
+    {
+        foreach (var sheetItem in FilteredSheetList)
+        {
+            sheetItem.IsSelected = IsCheckAllFilter?  false :  true;
+        }
+
+        this.IsCheckAllFilter = !this.IsCheckAllFilter;
+
+        this.TotalSheetSelected = FilteredSheetList.Count(item => item.IsSelected);
     }
 }

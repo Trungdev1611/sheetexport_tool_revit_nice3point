@@ -15,4 +15,6 @@ public partial class SheetItem : ObservableObject
 
     public string ProjectName { get; set; } = string.Empty; //tên dự án
     public string Description { get; set; } = string.Empty; //mô tả
+
+    
 }
