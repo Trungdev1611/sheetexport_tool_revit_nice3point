@@ -49,11 +49,12 @@
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Description}"
-                    Header="Description1111" />
+                    Header="Description" />
             </DataGrid.Columns>
         </DataGrid>
 
         <StackPanel
+            Grid.Row="2"
             Margin="10"
             HorizontalAlignment="Right"
             Orientation="Horizontal">

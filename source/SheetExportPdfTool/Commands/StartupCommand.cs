@@ -1,6 +1,8 @@
 ﻿using Autodesk.Revit.Attributes;
-using SheetExportPdfTool.Views;
+using Autodesk.Revit.UI;
 using Nice3point.Revit.Toolkit.External;
+using SheetExportPdfTool.ViewModels;
+using SheetExportPdfTool.Views;
 
 namespace SheetExportPdfTool.Commands;
 
@@ -13,9 +15,15 @@ public class StartupCommand : ExternalCommand
 {
     public override void Execute()
     {
-        // var viewModel = new SheetExportPdfToolViewModel();
-        // var view = new SheetExportPdfToolView(viewModel);
-        // view.ShowDialog();
+        var document = Application.ActiveUIDocument?.Document;
+        if (document is null)
+        {
+            TaskDialog.Show("Sheet Export", "Không có document nào đang mở.");
+            return;
+        }
 
+        var viewModel = new SheetListViewModel(document);
+        var view = new SheetListView(viewModel);
+        view.ShowDialog();
     }
 }

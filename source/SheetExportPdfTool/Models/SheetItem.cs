@@ -4,7 +4,7 @@ namespace SheetExportPdfTool.Models;
 
 public partial class SheetItem : ObservableObject
 {
-    public ElementId Id { get; set; }
+    public ElementId Id { get; set; } = ElementId.InvalidElementId;
     public string SheetNumber { get; set; } = string.Empty; //kí hiệu sheet
     public string SheetName { get; set; } = string.Empty; //tên sheet
 

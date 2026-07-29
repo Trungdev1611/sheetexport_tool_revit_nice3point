@@ -2,10 +2,16 @@ using SheetExportPdfTool.ViewModels;
 
 namespace SheetExportPdfTool.Views;
 
-public partial class SheetListView {
-    public SheetListView() {
+public partial class SheetListView
+{
+    public SheetListView(SheetListViewModel viewModel)
+    {
         InitializeComponent();
+        DataContext = viewModel;
+    }
 
-        this.DataContext = new SheetListViewModel();
+    /// <summary>Dùng cho TestApp (không có document Revit).</summary>
+    public SheetListView() : this(new SheetListViewModel())
+    {
     }
 }
